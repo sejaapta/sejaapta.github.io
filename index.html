@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apta Licitações · Departamento de licitações terceirizado</title>
+<meta name="description" content="A Apta é o departamento de licitações terceirizado de pequenos fornecedores de limpeza, higiene e material de expediente na Grande Florianópolis. A gente encontra os editais, organiza os documentos e monta a proposta. Você decide o preço e dá os lances.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/logo/apta-simbolo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/PublicSans.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Public Sans";src:url("assets/fonts/PublicSans.ttf") format("truetype");font-weight:100 900;font-display:swap}
+
+:root{
+  --ink:#111111; --paper:#ffffff; --hi:#FFE94D; --stamp:#4A35C9;
+  --mut:#55554f; --line:#e3e2dc; --card:#f7f6f1; --night:#121214;
+  --wa:#25D366;
+  --r:8px;
+  --wrap:1200px;
+  --pad:max(5vw,20px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad);width:100%}
+h1,h2,h3{margin:0;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,72px);line-height:1;font-weight:900}
+h2{font-size:clamp(32px,4.2vw,54px);line-height:1.04;font-weight:900}
+h3{font-size:21px;line-height:1.2;font-weight:800}
+p{margin:0;text-wrap:pretty}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.02em;display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:3px;background:currentColor}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:#2b2b28;max-width:56ch}
+.mut{color:var(--mut)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--hi);padding:8px 12px}
+
+/* ---------- marca-texto ---------- */
+.hl{
+  background-image:linear-gradient(100deg,transparent 0,var(--hi) .25em,var(--hi) calc(100% - .2em),transparent 100%);
+  background-repeat:no-repeat;background-size:0% 74%;background-position:0 62%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  padding:0 .12em;margin:0 -.04em;border-radius:.15em .4em .2em .35em;
+  transition:background-size .85s cubic-bezier(.65,.05,.25,1) var(--d,0s);
+}
+.on .hl,.hl.on{background-size:100% 74%}
+
+/* ---------- carimbos ---------- */
+.stamp{color:var(--stamp);pointer-events:none;opacity:0;--rot:-9deg;transform:rotate(var(--rot))}
+.stamp svg{width:100%;height:auto;overflow:visible}
+.stamp.hit{opacity:1;animation:slam .55s cubic-bezier(.3,1.4,.5,1) var(--sd,0s) both}
+@keyframes slam{
+  0%{opacity:0;transform:scale(2.3) rotate(calc(var(--rot) - 10deg))}
+  55%{opacity:1;transform:scale(.9) rotate(var(--rot))}
+  75%{transform:scale(1.05) rotate(var(--rot))}
+  100%{opacity:1;transform:scale(1) rotate(var(--rot))}
+}
+.thud{animation:thud .35s ease-out var(--sd,0s) both}
+@keyframes thud{0%,100%{transform:none}40%{transform:translateY(3px) scale(.995)}}
+.tag-stamp{display:inline-flex;align-items:center;gap:6px;border:2.5px solid currentColor;border-radius:5px;padding:3px 9px 2px;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;filter:url(#ink);white-space:nowrap}
+
+/* ---------- botões ---------- */
+.btn{
+  --bg:var(--ink);--fg:#fff;
+  position:relative;isolation:isolate;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:54px;padding:0 24px;border-radius:var(--r);border:2px solid var(--ink);
+  background:var(--bg);color:var(--fg);font:800 17px/1 "Public Sans",sans-serif;text-decoration:none;
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease),color .25s;
+  box-shadow:0 0 0 0 var(--ink);
+}
+.btn::before{ /* grifo que passa por trás */
+  content:"";position:absolute;inset:-2px;z-index:-1;background:var(--hi);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.65,.05,.25,1);
+}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 0 var(--ink);color:var(--ink)}
+.btn:hover::before{transform:scaleX(1)}
+.btn:active{transform:translate(0,0);box-shadow:0 0 0 0 var(--ink);transition-duration:.06s}
+.btn:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
+.btn .wa{width:22px;height:22px;color:var(--wa);flex:none;transition:transform .3s var(--ease),color .25s}
+.btn:hover .wa{animation:ring .6s ease-in-out;color:#128C4B}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-16deg)}40%{transform:rotate(13deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
+.btn .arr{width:18px;height:18px;transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn--ghost{--bg:#fff;--fg:var(--ink)}
+.btn--sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn--sm .wa{width:19px;height:19px}
+
+.link{font-weight:700;text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease)}
+.link:hover{background-size:100% 2px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.nav .brand img{height:34px;width:auto;transition:transform .3s var(--ease)}
+.nav .brand:hover img{transform:scale(1.03)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{font-weight:600;text-decoration:none;background:linear-gradient(var(--hi),var(--hi)) 0 85%/0 40% no-repeat;transition:background-size .3s var(--ease)}
+.nav ul a:hover{background-size:100% 40%}
+
+/* ---------- seções ---------- */
+main>section{padding-block:clamp(72px,10vh,120px);scroll-margin-top:72px}
+.sec-head{display:grid;gap:18px;margin-bottom:clamp(36px,5vh,56px);max-width:760px}
+.alt{background:var(--card)}
+.dark{background:var(--night);color:#f1f0ea}
+.dark .lead{color:#cfcec6}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(100svh - 72px);display:flex;align-items:center;padding-block:clamp(40px,6vh,72px)!important}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero h1{margin:22px 0 24px}
+.hero .lead{margin-bottom:30px}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:15px;font-weight:600}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{width:18px;height:18px;color:var(--stamp)}
+.facts{list-style:none;padding:0;margin-bottom:0}
+
+/* folha de habilitação */
+.desk{position:relative;padding:18px 18px 30px 0}
+.sheet{position:relative;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 0 #fff inset,0 24px 50px -28px rgba(17,17,17,.35),0 2px 6px rgba(17,17,17,.06)}
+.desk .under{position:absolute;inset:0 0 12px 18px;background:#fbfaf5;border:1px solid var(--line);border-radius:6px}
+.desk .under2{position:absolute;inset:-14px 26px 40px 34px;background:var(--hi);border-radius:6px}
+.sheet-in{padding:clamp(22px,2.6vw,34px)}
+.sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.sheet-top small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.sheet-top strong{display:block;font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.2;margin-top:4px}
+.sheet-top img{width:34px;height:auto;flex:none}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.chk li:last-child{border-bottom:0}
+.box{width:22px;height:22px;border:2px solid var(--ink);border-radius:4px;display:grid;place-items:center}
+.box svg{width:16px;height:16px;color:var(--stamp);stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .35s var(--ease)}
+.chk li.done .box svg{stroke-dashoffset:0}
+.chk .when{font-size:12.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chk li .t{justify-self:start;background-image:linear-gradient(var(--hi),var(--hi));background-repeat:no-repeat;background-size:0 70%;background-position:0 60%;transition:background-size .6s cubic-bezier(.65,.05,.25,1) .15s;padding:0 .1em}
+.chk li.mark.done .t{background-size:100% 70%}
+.sheet-foot{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:18px;font-size:13px;color:var(--mut)}
+.sheet-foot .sig{border-top:1.5px solid var(--ink);padding-top:6px;min-width:150px;color:var(--ink);font-weight:600}
+.hero .stamp{position:absolute;right:-6px;bottom:-4px;width:clamp(150px,15vw,196px);--rot:-12deg}
+
+/* ---------- o que faz ---------- */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 34px -22px rgba(17,17,17,.4)}
+.card p{font-size:16px;color:#33332f}
+.card .num{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--stamp)}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;font-size:13.5px;margin-bottom:6px;min-height:178px}
+.mini .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.mini .row:last-child{border-bottom:0}
+.mini .row b{font-weight:700}
+.mini .row span{font-size:12px;color:var(--mut)}
+.meter{width:64px;height:7px;border-radius:4px;background:#e7e5dd;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink);width:0;transition:width .9s var(--ease) var(--d,0s)}
+.on .meter i{width:var(--w)}
+.chip{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.chip.ok{background:#e9e6fb;color:var(--stamp)}
+.chip.warn{background:var(--hi);color:var(--ink)}
+.mini .doc{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px;position:relative;height:150px}
+.mini .doc .ln{height:7px;border-radius:3px;background:#e7e5dd;margin:8px 0}
+.mini .doc .ln.s{width:60%}.mini .doc .ln.m{width:82%}
+.mini .doc .price{display:flex;justify-content:space-between;font-weight:800;font-size:13px;border-top:2px solid var(--ink);padding-top:8px;margin-top:14px}
+.mini .doc .stamp{position:absolute;right:10px;top:16px;--rot:-10deg}
+
+/* ---------- linha do tempo ---------- */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s;border-top:2px solid var(--ink)}
+.steps li{position:relative;padding:26px 20px 26px 0;border-right:1px dashed var(--line)}
+.steps li+li{padding-left:20px}
+.steps li:last-child{border-right:0}
+.steps .d{font-size:clamp(30px,3vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.steps h3{font-size:18px;margin:14px 0 8px}
+.steps p{font-size:15px;color:#3b3b37}
+.steps .who{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.steps .who.you{background:var(--hi);padding:2px 7px;border-radius:3px}
+.steps .stamp{position:absolute;bottom:22px;right:14px;--rot:-8deg}
+.steps li{padding-bottom:64px!important}
+.after{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:36px;padding:22px 26px;border:2px solid var(--ink);border-radius:var(--r)}
+.after p{font-size:17px;max-width:70ch}
+
+/* ---------- quem faz o quê ---------- */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.role{border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px;background:#1c1c20;border:1px solid #2d2d33}
+.role.you{background:var(--hi);color:var(--ink);border-color:var(--hi)}
+.role h3{display:flex;align-items:center;gap:12px}
+.role h3 img{width:30px;height:auto}
+.role ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:16px}
+.role li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px}
+.role li::before{content:"";width:14px;height:14px;margin-top:6px;border:2px solid currentColor;border-radius:3px;opacity:.6}
+.role.you li::before{opacity:1}
+.promise{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.promise div{border:1px solid #2d2d33;border-radius:var(--r);padding:22px 26px;font-size:18px;font-weight:600;line-height:1.45}
+.dark .hl{color:var(--ink)}
+
+/* ---------- planos ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;display:flex;flex-direction:column;gap:18px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.plan:hover{transform:translateY(-2px);box-shadow:0 18px 40px -24px rgba(17,17,17,.45)}
+.plan.best{border:2px solid var(--ink)}
+.plan .name{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.plan .price{font-size:clamp(40px,4vw,52px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.plan .price small{font-size:17px;font-weight:700;letter-spacing:0;color:var(--mut)}
+.plan .sub{font-size:15px;color:var(--mut);margin-top:-8px}
+.plan ul{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:15.5px;flex:1}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}
+.plan li svg{width:18px;height:18px;color:var(--stamp);margin-top:3px}
+.plan .btn{width:100%}
+.plan .stamp{position:absolute;top:-30px;right:-14px;width:118px;--rot:12deg}
+.terms{margin-top:26px;font-size:15px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 22px}
+
+/* ---------- para quem ---------- */
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.fit .col{border-radius:var(--r);padding:30px;border:1px solid var(--line);background:#fff}
+.fit .col.yes{border:2px solid var(--ink)}
+.fit h3{margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.fit ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:17px}
+.fit li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px}
+.fit li svg{width:22px;height:22px;margin-top:2px}
+.fit .yes li svg{color:var(--stamp)}
+.fit .no li svg{color:#8a8983}
+.niches{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.niches span{border:1.5px solid var(--ink);border-radius:30px;padding:8px 16px;font-weight:700;font-size:15px;transition:background .2s}
+.niches span:hover{background:var(--hi)}
+
+/* ---------- dúvidas ---------- */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:start}
+.faq-grid .sec-head{position:sticky;top:110px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-size:19px;font-weight:800;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:transform .3s var(--ease),background .2s}
+summary .pm svg{width:14px;height:14px}
+summary:hover .pm{background:var(--hi)}
+details[open] summary .pm{transform:rotate(45deg);background:var(--hi)}
+details .ans{padding:0 50px 24px 0;font-size:17px;color:#33332f}
+
+/* ---------- fecho ---------- */
+.close .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,80px);align-items:center}
+.close h2{font-size:clamp(32px,4.2vw,54px)}
+.close .lead{margin:22px 0 32px}
+.close .big-stamp{width:min(100%,360px);justify-self:center;--rot:-10deg}
+
+footer{border-top:3px solid var(--ink);padding-block:36px 44px;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer img{height:30px;width:auto}
+footer p{color:var(--mut);max-width:62ch}
+
+/* ---------- botão flutuante ---------- */
+.fab{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:0;height:60px;min-width:60px;border-radius:30px;background:var(--wa);color:#fff;text-decoration:none;box-shadow:0 10px 30px -8px rgba(18,140,75,.6);font-weight:800;font-size:15px;overflow:hidden;transition:transform .2s var(--ease),box-shadow .2s;transform:translateY(120px);opacity:0}
+.fab.show{transform:none;opacity:1}
+.fab svg{width:30px;height:30px;margin:0 15px;flex:none}
+.fab .lbl{max-width:0;white-space:nowrap;overflow:hidden;transition:max-width .35s var(--ease),padding .35s var(--ease)}
+.fab:hover .lbl{max-width:220px;padding-right:22px}
+.fab:hover{transform:translateY(-2px)}
+.fab:active{transform:scale(.96)}
+.fab::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1024px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps li,.steps li+li{padding:24px 20px 24px 0;border-right:0;border-bottom:1px dashed var(--line)}
+  .steps li:nth-child(even){padding-left:20px;border-left:1px dashed var(--line)}
+  .steps li:last-child{grid-column:1/-1;padding-left:0;border-left:0}
+  .trio,.roles,.plans{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .trio .card:last-child,.roles .role:last-child{grid-column:1/-1}
+  .plans .plan:first-child{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .hero .wrap,.close .wrap,.faq-grid{grid-template-columns:minmax(0,1fr)}
+  .faq-grid .sec-head{position:static}
+  .nav ul{display:none}
+  .hero{min-height:auto}
+  .desk{max-width:560px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .trio,.roles,.plans,.fit,.promise,.steps{grid-template-columns:minmax(0,1fr)}
+  .steps li,.steps li+li,.steps li:nth-child(even){padding:22px 0;border-left:0}
+  .actions .btn{width:100%}
+  .nav .btn .t{display:none}
+  .nav .btn{padding:0 12px}
+  .hero .stamp{width:132px;right:-4px}
+  .chk .when{display:none}
+  .chk li{grid-template-columns:24px minmax(0,1fr)}
+  .plan .stamp{right:-4px}
+  details .ans{padding-right:0}
+  .fab .lbl{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hl{background-size:100% 74%}
+  .stamp{opacity:.93}
+  .chk li .box svg{stroke-dashoffset:0}
+  .chk li.mark .t{background-size:100% 70%}
+  .meter i{width:var(--w)}
+  .fab{transform:none;opacity:1}
+}
+</style>
+</head>
+<body>
+<!-- kind: service (Apta Licitações) · paleta da marca: papel #fff, tinta #111, marca-texto #FFE94D, carimbo #4A35C9 · Public Sans -->
+
+<!-- filtro de tinta dos carimbos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.75" result="holes"/>
+      <feComposite in="SourceGraphic" in2="holes" operator="in" result="ink"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/>
+      <feDisplacementMap in="ink" in2="w" scale="2.2"/>
+    </filter>
+    <symbol id="ic-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="apta-a" viewBox="0 0 100 100"><path d="M18 90 L50 24 L82 90" fill="none" stroke="currentColor" stroke-width="14" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M30 65 L44 77 L74 45" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Apta Licitações, início"><img src="assets/logo/apta-compacto.svg" alt="Apta" width="283" height="113"></a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#o-que-faz">O que a gente faz</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--sm" data-wa="Olá! Vim pelo site da Apta e quero entender como vocês trabalham." href="#"><svg class="wa" aria-hidden="true"><use href="#ic-wa"/></svg><span class="t">Falar no WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo" data-hl-scope>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Licitações para pequenos fornecedores de SC</span>
+      <h1>O dono decide o preço. <span class="hl" style="--d:.5s">A gente deixa tudo pronto.</span></h1>
+      <p class="lead">A Apta cuida das licitações de pequenos fornecedores de limpeza, higiene e material de expediente. A gente <span class="hl" style="--d:1.2s">encontra os editais</span>, <span class="hl" style="--d:1.5s">organiza os documentos</span> e <span class="hl" style="--d:1.8s">monta a proposta</span>. Você aprova o preço e dá os lances.</p>
+      <div class="actions">
+        <a class="btn" data-wa="Olá! Quero saber quais licitações abertas combinam com o que a minha empresa vende." href="#"><svg class="wa" aria-hidden="true"><use href="#ic-wa"/></svg>Falar no WhatsApp</a>
+        <a class="btn btn--ghost" href="#planos">Ver os planos<svg class="arr" aria-hidden="true"><use href="#ic-arrow"/></svg></a>
+      </div>
+      <ul class="facts">
+        <li><svg aria-hidden="true"><use href="#ic-check"/></svg>A partir de R$ 790/mês</li>
+        <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Sem comissão no primeiro ano</li>
+        <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Nunca pedimos sua senha</li>
+      </ul>
+    </div>
+
+    <div class="desk" id="desk" aria-label="Exemplo de checklist de habilitação preparado pela Apta" role="img">
+      <div class="under2" aria-hidden="true"></div>
+      <div class="under" aria-hidden="true"></div>
+      <div class="sheet" id="sheet">
+        <div class="sheet-in">
+          <div class="sheet-top">
+            <div><small>Pasta de habilitação</small><strong>Pregão eletrônico · Material de limpeza</strong></div>
+            <img src="assets/logo/apta-simbolo.svg" alt="" width="105" height="113">
+          </div>
+          <ul class="chk" id="chk">
+            <li><span class="box"><svg aria-hidden="true"><use href="#ic-check"/></svg></span><span class="t">Certidão negativa federal</span><span class="when">válida até 14/03</span></li>
+            <li><span class="box"><svg aria-hidden="true"><use href="#ic-check"/></svg></span><span class="t">Regularidade do FGTS</span><span class="when">válida até 02/02</span></li>
+            <li class="mark"><span class="box"><svg aria-hidden="true"><use href="#ic-check"/></svg></span><span class="t">Certidão trabalhista renovada</span><span class="when">renovada hoje</span></li>
+            <li><span class="box"><svg aria-hidden="true"><use href="#ic-check"/></svg></span><span class="t">Atestado de capacidade técnica</span><span class="when">anexado</span></li>
+            <li class="mark"><span class="box"><svg aria-hidden="true"><use href="#ic-check"/></svg></span><span class="t">Proposta com o preço aprovado por você</span><span class="when">D-2</span></li>
+          </ul>
+          <div class="sheet-foot"><span>Conferido e pronto para a sessão</span><span class="sig">De acordo do cliente</span></div>
+        </div>
+      </div>
+      <div class="stamp" data-stamp="round" data-top="APTA LICITAÇÕES" data-bottom="HABILITADA" id="hero-stamp"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O QUE FAZ ============ -->
+<section id="o-que-faz" class="alt" data-hl-scope>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">O que a Apta faz</span>
+      <h2>Um departamento de licitações inteiro, <span class="hl">sem contratar ninguém</span></h2>
+      <p class="lead">Licitação se perde por certidão vencida, edital lido às pressas e proposta fora do modelo. A gente cuida dessa parte para você vender para prefeituras sem parar a empresa.</p>
+    </div>
+    <div class="trio">
+      <article class="card">
+        <div class="mini" aria-hidden="true">
+          <div class="row"><b>Limpeza · Pref. de São José</b><div class="meter"><i style="--w:92%;--d:.2s"></i></div></div>
+          <div class="row"><b>Descartáveis · Udesc</b><div class="meter"><i style="--w:78%;--d:.35s"></i></div></div>
+          <div class="row"><b>Expediente · Palhoça</b><div class="meter"><i style="--w:64%;--d:.5s"></i></div></div>
+          <div class="row"><b>Higiene · Biguaçu</b><div class="meter"><i style="--w:41%;--d:.65s"></i></div></div>
+        </div>
+        <span class="num">01 · OPORTUNIDADES</span>
+        <h3>Os editais certos, toda semana</h3>
+        <p>Monitoramos os portais no raio onde você entrega e mandamos uma triagem semanal com <span class="hl" style="--d:.4s">nota de aderência</span> para cada edital. Você só escolhe em quais entrar.</p>
+      </article>
+      <article class="card">
+        <div class="mini" aria-hidden="true">
+          <div class="row"><b>CND federal</b><span class="chip ok">em dia</span></div>
+          <div class="row"><b>FGTS</b><span class="chip ok">em dia</span></div>
+          <div class="row"><b>Certidão trabalhista</b><span class="chip warn">vence em 6 dias</span></div>
+          <div class="row"><b>Certidão municipal</b><span class="chip ok">em dia</span></div>
+        </div>
+        <span class="num">02 · ORGANIZAÇÃO</span>
+        <h3>Documentos sempre em dia</h3>
+        <p>Sua pasta de habilitação fica organizada e cada certidão tem <span class="hl" style="--d:.6s">alerta antes de vencer</span>. Ninguém descobre um documento vencido no dia da sessão.</p>
+      </article>
+      <article class="card">
+        <div class="mini" aria-hidden="true">
+          <div class="doc">
+            <div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="ln m"></div>
+            <div class="price"><span>Total da proposta</span><span>R$ 48.320,00</span></div>
+            <div class="stamp" data-stamp="tag" data-text="APROVADO" style="--sd:.9s"></div>
+          </div>
+        </div>
+        <span class="num">03 · EXECUÇÃO</span>
+        <h3>Proposta pronta e sessão acompanhada</h3>
+        <p>Montamos a proposta com o preço que você aprovou, <span class="hl" style="--d:.8s">acompanhamos a sessão</span> com você e, no plano Completo, cuidamos de empenhos, entregas e atestados depois da vitória.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section id="como-funciona" data-hl-scope>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Do edital à sessão, <span class="hl">nada segue sem o seu de acordo</span></h2>
+      <p class="lead">Cada edital tem o mesmo roteiro, com prazo e aprovação registrados. Você sabe o que está pronto e quando precisa decidir.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li>
+        <div class="d">Triagem</div>
+        <h3>Você escolhe o edital</h3>
+        <p>Mandamos os editais da semana com nota e resumo. Você diz em quais quer entrar.</p>
+        <span class="who you">Você decide</span>
+        <div class="stamp" data-stamp="tag" data-text="OK" style="--sd:.1s"></div>
+      </li>
+      <li>
+        <div class="d">D-3</div>
+        <h3>Checklist conferido</h3>
+        <p>Lemos o edital, montamos a lista de exigências e deixamos a habilitação completa.</p>
+        <span class="who">A Apta prepara</span>
+        <div class="stamp" data-stamp="tag" data-text="OK" style="--sd:.45s"></div>
+      </li>
+      <li>
+        <div class="d">D-2</div>
+        <h3>Proposta aprovada</h3>
+        <p>Preço, marca e prazo de entrega aprovados por você, por escrito.</p>
+        <span class="who you">Você aprova</span>
+        <div class="stamp" data-stamp="tag" data-text="OK" style="--sd:.8s"></div>
+      </li>
+      <li>
+        <div class="d">D-1</div>
+        <h3>Lance mínimo definido</h3>
+        <p>Você define até onde vai. Cadastramos a proposta juntos, em chamada.</p>
+        <span class="who you">Você define</span>
+        <div class="stamp" data-stamp="tag" data-text="OK" style="--sd:1.15s"></div>
+      </li>
+      <li>
+        <div class="d">Sessão</div>
+        <h3>Você dá os lances</h3>
+        <p>Você opera a plataforma e a gente acompanha. A pasta já está pronta para anexar.</p>
+        <span class="who">Juntos</span>
+        <div class="stamp" data-stamp="tag" data-text="OK" style="--sd:1.5s"></div>
+      </li>
+    </ol>
+    <div class="after">
+      <p><strong>Ganhou?</strong> No plano Completo a gente segue com você: <span class="hl" style="--d:.3s">agenda de entregas, empenhos, saldo da ata e atestado</span> ao fim de cada fornecimento.</p>
+      <a class="link" href="#planos">Comparar os planos →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUEM FAZ O QUÊ ============ -->
+<section id="quem-faz" class="dark" data-hl-scope>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" style="--x:1">Quem faz o quê</span>
+      <h2>A gente prepara. <span class="hl">Quem decide é você.</span></h2>
+      <p class="lead">A Apta é um apoio administrativo e operacional. Por isso o combinado é claro desde o primeiro dia.</p>
+    </div>
+    <div class="roles">
+      <div class="role">
+        <h3><img src="assets/logo/apta-simbolo-negativo.svg" alt="" width="105" height="113">A Apta faz</h3>
+        <ul>
+          <li>Monitora e tria os editais</li>
+          <li>Lê o edital e monta o checklist</li>
+          <li>Cuida de certidões, cadastros e da pasta</li>
+          <li>Monta a proposta com o seu preço</li>
+          <li>Acompanha a sessão e o pós-vitória</li>
+        </ul>
+      </div>
+      <div class="role you">
+        <h3>Você decide</h3>
+        <ul>
+          <li>Em quais editais entrar</li>
+          <li>O preço, a marca e o prazo</li>
+          <li>O lance mínimo de cada item</li>
+          <li>Faz o login e dá os lances</li>
+          <li>Entrega os produtos</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>Fica com seu advogado</h3>
+        <ul>
+          <li>Impugnação de edital</li>
+          <li>Recurso e contrarrazões</li>
+          <li>Defesa em processo de sanção</li>
+          <li>A gente entrega o dossiê pronto, sem cobrar nada por indicar</li>
+        </ul>
+      </div>
+    </div>
+    <div class="promise">
+      <div><span class="hl">Nunca pedimos sua senha gov.br</span> nem o seu certificado digital. Quem entra na plataforma é sempre você.</div>
+      <div>Não prometemos vitória. <span class="hl" style="--d:.3s">Prometemos empresa apta:</span> documentos em dia e proposta certa em todo edital.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANOS ============ -->
+<section id="planos" data-hl-scope>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Planos</span>
+      <h2>Comece pelo diagnóstico, <span class="hl">ele sai de graça no fim</span></h2>
+      <p class="lead">O valor do diagnóstico é abatido da primeira mensalidade se você contratar um dos planos.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <div class="name">Diagnóstico</div>
+        <div class="price">R$ 290<small> a R$ 390</small></div>
+        <p class="sub">Pagamento único, abatido depois</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Portfólio e regiões onde você entrega</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Diagnóstico dos seus documentos</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Pasta de habilitação organizada</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Oportunidades dos próximos 30 dias</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Plano de ação</li>
+        </ul>
+        <a class="btn btn--ghost" data-wa="Olá! Quero pedir o Diagnóstico da Apta para a minha empresa." href="#"><svg class="wa" aria-hidden="true"><use href="#ic-wa"/></svg>Pedir o diagnóstico</a>
+      </article>
+      <article class="plan">
+        <div class="name">Essencial</div>
+        <div class="price">R$ 790<small>/mês</small></div>
+        <p class="sub">Até 2 editais preparados por mês</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Monitoramento dos portais</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Triagem semanal com nota de aderência</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Certidões com alerta de vencimento</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Proposta e habilitação prontas</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Acompanhamento da sessão</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Relatório mensal</li>
+        </ul>
+        <a class="btn btn--ghost" data-wa="Olá! Tenho interesse no plano Essencial da Apta (R$ 790/mês)." href="#"><svg class="wa" aria-hidden="true"><use href="#ic-wa"/></svg>Quero o Essencial</a>
+      </article>
+      <article class="plan best">
+        <div class="stamp" data-stamp="round" data-top="MAIS COMPLETO" data-bottom="PÓS-VITÓRIA" id="plan-stamp"></div>
+        <div class="name">Completo</div>
+        <div class="price">R$ 1.190<small>/mês</small></div>
+        <p class="sub">Até 4 editais preparados por mês</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Tudo do Essencial</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>O dobro de editais por mês</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg><span><span class="hl" style="--d:.5s">Gestão pós-vitória</span>: empenhos e entregas</span></li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Controle do saldo da ata</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Pedido de atestado ao fim de cada fornecimento</li>
+        </ul>
+        <a class="btn" data-wa="Olá! Tenho interesse no plano Completo da Apta (R$ 1.190/mês)." href="#"><svg class="wa" aria-hidden="true"><use href="#ic-wa"/></svg>Quero o Completo</a>
+      </article>
+    </div>
+    <p class="terms"><span>Contrato inicial de 3 meses, mensalidade antecipada.</span><span>Edital extra: R$ 250.</span><span>Sem comissão sobre o que você vender no primeiro ano.</span></p>
+  </div>
+</section>
+
+<!-- ============ PARA QUEM ============ -->
+<section id="para-quem" class="alt" data-hl-scope>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Para quem é</span>
+      <h2>Feita para o <span class="hl">pequeno fornecedor que já vende</span> para o governo</h2>
+      <p class="lead">Atendemos ME e EPP da Grande Florianópolis que entregam para prefeituras e para o Governo de SC.</p>
+    </div>
+    <div class="fit">
+      <div class="col yes">
+        <h3>A Apta é para você se</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Sua empresa já venceu alguma licitação, mas participa menos do que poderia</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Você perde edital por falta de tempo, não por falta de produto</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Quer continuar decidindo o preço e dando os lances</li>
+          <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Entrega na Grande Florianópolis ou em mais cidades de SC</li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h3>Não é para você se</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#ic-x"/></svg>Procura alguém para dar os lances no seu lugar</li>
+          <li><svg aria-hidden="true"><use href="#ic-x"/></svg>Precisa de parecer jurídico ou recurso: aí é com um advogado</li>
+          <li><svg aria-hidden="true"><use href="#ic-x"/></svg>Quer garantia de vitória (ninguém sério promete isso)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="niches" aria-label="Segmentos atendidos">
+      <span>Material de limpeza</span><span>Higiene</span><span>Descartáveis</span><span>Material de expediente</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DÚVIDAS ============ -->
+<section id="duvidas" data-hl-scope>
+  <div class="wrap faq-grid">
+    <div class="sec-head">
+      <span class="eyebrow">Dúvidas</span>
+      <h2>Perguntas que todo fornecedor faz</h2>
+      <p class="lead">Não achou a sua? <a class="link" data-wa="Olá! Tenho uma dúvida sobre a Apta:" href="#">Pergunte pelo WhatsApp</a>.</p>
+    </div>
+    <div>
+      <details>
+        <summary>Vocês garantem que eu vou ganhar?<span class="pm" aria-hidden="true"><svg><use href="#ic-plus"/></svg></span></summary>
+        <p class="ans">Não, e desconfie de quem garante. Quem ganha é o melhor preço que cumpre o edital. A gente garante a parte que dá para controlar: <span class="hl">nenhuma desclassificação por documento ou proposta errada</span>.</p>
+      </details>
+      <details>
+        <summary>Preciso passar minha senha ou certificado digital?<span class="pm" aria-hidden="true"><svg><use href="#ic-plus"/></svg></span></summary>
+        <p class="ans">Nunca. Você faz o login e dá os lances. A gente prepara tudo antes e acompanha a sessão com você, por chamada.</p>
+      </details>
+      <details>
+        <summary>Quem define o preço da proposta?<span class="pm" aria-hidden="true"><svg><use href="#ic-plus"/></svg></span></summary>
+        <p class="ans">Você. Preço, marca, prazo de entrega e lance mínimo só seguem com a sua aprovação por escrito, e fica tudo registrado.</p>
+      </details>
+      <details>
+        <summary>Vocês atendem um concorrente meu no mesmo item?<span class="pm" aria-hidden="true"><svg><use href="#ic-plus"/></svg></span></summary>
+        <p class="ans">Não. A regra é um cliente por item, e ela está no contrato. Se dois clientes quiserem o mesmo item, atende quem pediu primeiro e o outro é avisado antes.</p>
+      </details>
+      <details>
+        <summary>Vocês usam inteligência artificial?<span class="pm" aria-hidden="true"><svg><use href="#ic-plus"/></svg></span></summary>
+        <p class="ans">Sim, para ler editais e organizar informações mais rápido. Tudo passa por revisão humana, e nenhuma decisão comercial é tomada por máquina.</p>
+      </details>
+      <details>
+        <summary>E se eu precisar impugnar um edital ou recorrer?<span class="pm" aria-hidden="true"><svg><use href="#ic-plus"/></svg></span></summary>
+        <p class="ans">Essa parte é jurídica e fica com um advogado contratado por você. A gente aponta o problema e entrega o dossiê com fatos e documentos prontos.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FECHO ============ -->
+<section class="close alt" id="contato" data-hl-scope>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Vamos conversar</span>
+      <h2>Mande uma mensagem. A gente separa <span class="hl">as licitações abertas que combinam com você</span>.</h2>
+      <p class="lead">Conta o que a sua empresa vende e onde entrega. Em 15 minutos de conversa mostramos os editais da região e como a Apta trabalharia com você.</p>
+      <div class="actions">
+        <a class="btn" data-wa="Olá! Quero ver as licitações abertas que combinam com a minha empresa. Nós vendemos:" href="#"><svg class="wa" aria-hidden="true"><use href="#ic-wa"/></svg>Chamar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="stamp big-stamp" data-stamp="round" data-top="APTA LICITAÇÕES" data-bottom="FLORIANÓPOLIS · SC" id="close-stamp"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo/apta-horizontal.svg" alt="Apta Licitações" width="421" height="189">
+    <p>Apta Licitações · Florianópolis, SC. Apoio administrativo e operacional a licitações. Não prestamos consultoria jurídica e não garantimos resultado.</p>
+  </div>
+</footer>
+
+<a class="fab" id="fab" data-wa="Olá! Vim pelo site da Apta." href="#" aria-label="Falar com a Apta no WhatsApp"><svg aria-hidden="true"><use href="#ic-wa"/></svg><span class="lbl">Fale com a gente</span></a>
+
+<script>
+/* ===== WhatsApp: troque só este número (DDI + DDD + número, só dígitos) ===== */
+const WHATSAPP = "5548996937220";
+
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(a.dataset.wa);
+  a.target = "_blank"; a.rel = "noopener";
+});
+
+/* ===== carimbos ===== */
+let sid = 0;
+function roundStamp(top, bottom){
+  const id = "sp" + (++sid);
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#ink)" fill="none" stroke="currentColor">
+    <circle cx="100" cy="100" r="94" stroke-width="5"/><circle cx="100" cy="100" r="84" stroke-width="2"/>
+    <circle cx="100" cy="100" r="54" stroke-width="2"/>
+    <defs><path id="${id}t" d="M100,100 m-69,0 a69,69 0 1,1 138,0"/><path id="${id}b" d="M100,100 m-69,0 a69,69 0 1,0 138,0"/></defs>
+    <text fill="currentColor" stroke="none" font-family="Public Sans" font-weight="900" font-size="17" letter-spacing="2.5" text-anchor="middle"><textPath href="#${id}t" startOffset="50%">${top}</textPath></text>
+    <text fill="currentColor" stroke="none" font-family="Public Sans" font-weight="900" font-size="17" letter-spacing="2.5" text-anchor="middle" dominant-baseline="hanging"><textPath href="#${id}b" startOffset="50%">${bottom}</textPath></text>
+    <circle cx="28" cy="100" r="4" fill="currentColor" stroke="none"/><circle cx="172" cy="100" r="4" fill="currentColor" stroke="none"/>
+    <use href="#apta-a" x="62" y="58" width="76" height="76"/></g></svg>`;
+}
+document.querySelectorAll("[data-stamp]").forEach(el => {
+  if (el.dataset.stamp === "round") el.innerHTML = roundStamp(el.dataset.top, el.dataset.bottom);
+  else el.innerHTML = `<span class="tag-stamp"><svg width="14" height="14" aria-hidden="true"><use href="#apta-a"/></svg>${el.dataset.text}</span>`;
+});
+function hit(el){ el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }
+
+/* ===== grifo e carimbos ao entrar na tela ===== */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const s = e.target; io.unobserve(s);
+    s.classList.add("on");
+    if (s.id === "topo") return; // o hero tem roteiro próprio
+    s.querySelectorAll(".stamp").forEach(hit);
+  });
+}, { threshold: .28 });
+document.querySelectorAll("[data-hl-scope]").forEach(s => io.observe(s));
+
+/* ===== roteiro do hero: marca os itens, depois carimba ===== */
+const items = [...document.querySelectorAll("#chk li")];
+const heroStamp = document.getElementById("hero-stamp");
+const sheet = document.getElementById("sheet");
+let timers = [], running = false;
+function playHero(){
+  if (running) return; running = true;
+  timers.forEach(clearTimeout); timers = [];
+  items.forEach(li => li.classList.remove("done"));
+  heroStamp.classList.remove("hit"); sheet.classList.remove("thud");
+  items.forEach((li, i) => timers.push(setTimeout(() => li.classList.add("done"), 700 + i * 420)));
+  const t = 700 + items.length * 420 + 250;
+  timers.push(setTimeout(() => { hit(heroStamp); void sheet.offsetWidth; sheet.style.setProperty("--sd",".18s"); sheet.classList.add("thud"); }, t));
+  timers.push(setTimeout(() => running = false, t + 900));
+}
+if (reduce) { items.forEach(li => li.classList.add("done")); heroStamp.style.opacity = .93; }
+else { playHero(); document.getElementById("desk").addEventListener("mouseenter", () => { if (!running) playHero(); }); }
+
+/* carimbos dos planos e do fecho repetem ao passar o mouse */
+[["plan-stamp",".plan.best"],["close-stamp","#close-stamp"]].forEach(([id, area]) => {
+  const st = document.getElementById(id), a = document.querySelector(area);
+  if (!reduce && a) a.addEventListener("mouseenter", () => hit(st));
+});
+
+/* ===== nav e botão flutuante ===== */
+const nav = document.getElementById("nav"), fab = document.getElementById("fab");
+const onScroll = () => { const y = scrollY; nav.classList.toggle("scrolled", y > 8); fab.classList.toggle("show", y > innerHeight * .6); };
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+</script>
+</body>
+</html>
